@@ -18,16 +18,16 @@ int main(void)
         {205,"Fatma",10},
         {206,"Elif",14},
         {207,"Kemal",3},
-        {206,"Belma",7},
-        {207,"Semih",8}
+        {208,"Belma",7},
+        {209,"Semih",8}
     };
-    Personel *PListe = Personeller;
+    Personel *PListe = Personeller; // *p = &Personeller[0];
     int enFazlaSatisSayisi = 0;
     FILE *f = fopen("yillik.dat","wb"); // Personel bilgileri dosyaya yazılsın
     if (f == NULL) { perror("yillik.dat açılamadı."); return 1; }
 
-    size_t y = fwrite(PListe,sizeof(Personel),10,f);
-    if (y != 10) perror("yillik.dat yazılamadı.");
+    size_t y = fwrite(PListe,sizeof(Personel),10,f); // Kaç değeri okudu?
+    if (y != 10){  perror("yillik.dat yazılamadı."); return 1; }
     fclose(f);
 
     for (int i = 0; i<10;i++)
@@ -53,7 +53,7 @@ int main(void)
 /* En fazla satış yapana yetişmek için diğerlerinin ne kadar daha satış yapması gerektiğini yazmak üzere GuncelListe
  güncelle. */
         }
-    }else perror("Eksik veri bulunmaktadır.");
+    }else { perror("Eksik veri bulunmaktadır."); return 1; }
     fclose(f);
 
     f = fopen("satislar.dat","wb"); // Güncellenen listeyi satislar.dat'a yaz.
@@ -64,7 +64,7 @@ int main(void)
 
     f = fopen("satislar.dat","rb"); // Ardından satislar.dat'ı ekrana bastır.
     if (f == NULL) {perror("dosya açılamadı."); return 1;}
-    if (fread(PGuncelListe,sizeof(Personel),10,f) == 10)
+    if (fread(PGuncelListe,sizeof(Personel),10,f) == 10) // Öge sayısı eksiksiz okunmuşsa devam et.
     {
         printf("En çok satış yapana yetişmek için gereken satış sayıları:\n");
         for (int i = 0; i < 10;i++)
@@ -72,7 +72,7 @@ int main(void)
             printf("%d %s %d\n",(PGuncelListe+i)->sicilId, (PGuncelListe+i)->isim, (PGuncelListe+i)->satisMiktari);
             //Artık dizi güncel haliyle gelecek.
         }
-    }
+    }else{ perror("Dosya okunamadı."); return 1;}
 
     return 0;
 }

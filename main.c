@@ -26,7 +26,7 @@ int main(void)
     FILE *f = fopen("yillik.dat","wb"); // Personel bilgileri dosyaya yazılsın
     if (f == NULL) { perror("yillik.dat açılamadı."); return 1; }
 
-    size_t y = fwrite(PListe,sizeof(Personel),10,f); // Kaç değeri okudu?
+    size_t y = fwrite(PListe,sizeof(Personel),10,f); // Kaç değeri yazdı?
     if (y != 10){  perror("yillik.dat yazılamadı."); return 1; }
     fclose(f);
 
